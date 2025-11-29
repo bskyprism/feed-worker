@@ -1,5 +1,6 @@
 import { type DidDocument } from '@atproto/identity'
-import { RECORD_NAME, TAG } from '@bskyprism/misc'
+const RECORD_NAME = 'my-record'
+const TAG = 'my-tag'
 
 export function did ({ did, host, publicKey }:{
     did:string;

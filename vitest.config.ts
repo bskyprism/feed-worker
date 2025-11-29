@@ -16,7 +16,7 @@ export default defineWorkersConfig({
                 inline: [
                     '@atproto/api',
                     '@atproto/lexicon',
-                    '@nichoth/atproto-repo',
+                    '@atproto/repo',
                     '@atproto/sync',
                     '@atproto/xrpc-server',
                     '@atproto/common',

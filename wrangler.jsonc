@@ -5,7 +5,7 @@
 {
 	// worker metadata
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "atprism-feed-worker",
+	"name": "example-worker",
 	"main": "src/index.ts",
 	"compatibility_date": "2025-11-15",
 	"compatibility_flags": ["nodejs_compat"],
@@ -31,12 +31,12 @@
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
 	 */
 	"vars": {
-		"FEEDGEN_HOSTNAME": "atprism-feed-worker.nichoth.workers.dev",
+		"FEEDGEN_HOSTNAME": "example-worker.my-cf-subdomain.workers.dev",
 		"BSKY_SERVICE": "https://bsky.social",
-		"BSKY_HANDLE": "atprism.bsky.social",
-		"BSKY_DID": "did:web:atprism-feed-worker.nichoth.workers.dev",
-		"WEB_DID": "did:web:atprism-feed-worker.nichoth.workers.dev",
-		"RECORD_NAME": "skyprism"
+		"BSKY_HANDLE": "myfeed.bsky.social",
+		"BSKY_DID": "did:web:example-worker.my-cf-subdomain.workers.dev",
+		"WEB_DID": "did:web:example-worker.my-cf-subdomain.workers.dev",
+		"RECORD_NAME": "my-record-name"
 	},
 
 	/**
@@ -52,7 +52,7 @@
 			"binding": "DB",                      // available as env.DB
 			"database_name": "bsky_firehose",     // choose any name
 			// fill in from dashboard / wrangler
-			"database_id": "546f7157-1c50-4b29-a8e2-db6cf69ef38e"
+			"database_id": "abc123"
 		}
 	],
 
@@ -62,11 +62,11 @@
 	"migrations": [
 		{
 			"tag": "v1",
-			"new_sqlite_classes": ["AtPrismFeed"]
+			"new_sqlite_classes": ["ExampleFeed"]
 		},
 		{
 			"tag": "v2",
-			"deleted_classes": ["AtPrismFeed"]
+			"deleted_classes": ["ExampleFeed"]
 		}
 	],
 
