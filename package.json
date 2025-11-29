@@ -22,7 +22,7 @@
 		"@atproto/identity": "^0.4.9",
 		"@atproto/lexicon": "^0.5.1",
 		"@atproto/sync": "^0.1.36",
-		"@atproto/xrpc-server": "^0.9.5",
+		"@atproto/xrpc-server": "^0.10.1",
 		"@nichoth/atproto-repo": "^0.8.10",
 		"@bskyprism/kysely-d1": "^0.4.7",
 		"cbor-x": "^1.6.0",
@@ -43,7 +43,7 @@
 		"markdown-toc": "^1.2.0",
 		"tsx": "^4.20.6",
 		"typescript": "^5.5.2",
-		"vitest": "~3.2.0",
+		"vitest": "~4.0.14",
 		"wrangler": "^4.47.0"
 	}
 }
