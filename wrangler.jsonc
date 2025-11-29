@@ -1,0 +1,88 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	// worker metadata
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "atprism-feed-worker",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-11-15",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true
+	},
+
+	/**
+	 * Smart Placement
+	 * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+	 */
+	"placement": { "mode": "smart" },
+
+	/**
+	 * Bindings
+	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+	 * databases, object storage, AI inference, real-time communication and more.
+	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+	 */
+
+	/**
+	 * Environment Variables
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 */
+	"vars": {
+		"FEEDGEN_HOSTNAME": "atprism-feed-worker.nichoth.workers.dev",
+		"BSKY_SERVICE": "https://bsky.social",
+		"BSKY_HANDLE": "atprism.bsky.social",
+		"BSKY_DID": "did:web:atprism-feed-worker.nichoth.workers.dev",
+		"WEB_DID": "did:web:atprism-feed-worker.nichoth.workers.dev",
+		"RECORD_NAME": "skyprism"
+	},
+
+	/**
+	 * Secrets (set via wrangler secret put API_KEY)
+	 * API_KEY - used to authenticate requests from the firehose consumer
+	 */
+
+	// ---------------------------
+	// D1 Database
+	// ---------------------------
+	"d1_databases": [
+		{
+			"binding": "DB",                      // available as env.DB
+			"database_name": "bsky_firehose",     // choose any name
+			// fill in from dashboard / wrangler
+			"database_id": "546f7157-1c50-4b29-a8e2-db6cf69ef38e"
+		}
+	],
+
+	// ---------------------------
+	// Migrations (to delete the old Durable Object)
+	// ---------------------------
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["AtPrismFeed"]
+		},
+		{
+			"tag": "v2",
+			"deleted_classes": ["AtPrismFeed"]
+		}
+	],
+
+	// optional: dev server config
+	"dev": {
+		"port": 9999
+	},
+
+	/**
+	 * Note: Use secrets to store sensitive data.
+	 * https://developers.cloudflare.com/workers/configuration/secrets/
+	 */
+
+	/**
+	 * Service Bindings (communicate between multiple Workers)
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+	 */
+	// "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
+}

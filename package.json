@@ -1,0 +1,51 @@
+{
+	"name": "atprism-feed-worker",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"lint": "eslint \"./**/*.{ts,js,mjs}\"",
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"toc": "markdown-toc --maxdepth 3 -i README.md",
+		"cf-typegen": "wrangler types",
+		"preversion": "npm run lint",
+		"version": "npm run toc && auto-changelog -p --template keepachangelog --breaking-pattern 'BREAKING CHANGE:' && git add CHANGELOG.md README.md",
+		"postversion": "git push --follow-tags",
+		"publishGenerator": "tsx ./scripts/publish-feed-gen.ts",
+		"unpublish": "tsx ./scripts/unpublish-feed-gen.ts atprism"
+	},
+	"dependencies": {
+		"@atproto/api": "^0.18.0",
+		"@atproto/identity": "^0.4.9",
+		"@atproto/lexicon": "^0.5.1",
+		"@atproto/repo": "^0.8.10",
+		"@atproto/sync": "^0.1.36",
+		"@atproto/xrpc-server": "^0.9.5",
+		"@bskyprism/misc": "^0.0.0",
+		"@nichoth/atproto-repo": "^0.8.10",
+		"@nichoth/kysely-d1": "^0.4.7",
+		"cbor-x": "^1.6.0",
+		"hono": "^4.10.6",
+		"kysely": "^0.28.8",
+		"multiformats": "^13.4.1"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-pool-workers": "^0.10.7",
+		"@substrate-system/debug": "^0.9.32",
+		"@types/node": "^24.10.1",
+		"@typescript-eslint/eslint-plugin": "^8.46.4",
+		"@typescript-eslint/parser": "^8.46.4",
+		"auto-changelog": "^2.5.0",
+		"dotenv": "^17.2.3",
+		"eslint": "^8.57.1",
+		"eslint-config-standard": "^17.1.0",
+		"markdown-toc": "^1.2.0",
+		"tsx": "^4.20.6",
+		"typescript": "^5.5.2",
+		"vitest": "~3.2.0",
+		"wrangler": "^4.47.0"
+	}
+}

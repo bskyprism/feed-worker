@@ -1,0 +1,39 @@
+name: Publish Feed Generator
+run-name: Publish Feed Generator
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+  BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+  BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}
+  FEEDGEN_HOSTNAME: ${{ vars.FEEDGEN_HOSTNAME }}
+  RECORD_NAME: ${{ vars.RECORD_NAME }}
+  DESCRIPTION: ${{ vars.DESCRIPTION }}
+  BSKY_DID: ${{ vars.BSKY_DID }}
+  DISPLAY_NAME: ${{ vars.DISPLAY_NAME }}
+
+jobs:
+  publish_feed_generator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+    - uses: actions/checkout@v5
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ matrix.node-version }}
+    - name: Publish Feed Generator
+      run: |
+        set -o pipefail
+        npm install
+        env | grep -E 'FEEDGEN_HOSTNAME'
+        npm run publishGenerator
