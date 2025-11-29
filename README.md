@@ -3,12 +3,10 @@
 [Bluesky custom feed generator](https://docs.bsky.app/docs/starter-templates/custom-feeds)
 with Cloudflare workers.
 
-https://atprism-feed-worker.nichoth.workers.dev/
-
 See [github.com/bluesky-social/feed-generator](https://github.com/bluesky-social/feed-generator).
 
 This uses a [Cloudflare D1 database](https://developers.cloudflare.com/d1/)
-to save records / indexes.
+to save records & indexes.
 
 This is intended to be used with another service that filters the Bluesky
 firehose, and then calls this server via HTTP with relevant events. We expose
@@ -68,10 +66,6 @@ See [github.com/bluesky-social/feed-generator](https://github.com/bluesky-social
 
 See [Custom Feeds docs](https://docs.bsky.app/docs/starter-templates/custom-feeds).
 
-* Your feed will need to be accessible at the value supplied to the
-  `FEEDGEN_HOSTNAME` environment variable.
-* Respond to HTTPS queries over port 443.
-
 We use a github action to re-deploy this server on any push to the main branch.
 The Github action calls the script
 [`./scripts/publish-feed-gen.ts`](./scripts/publish-feed-gen.ts).
@@ -79,9 +73,9 @@ The Github action calls the script
 
 ### Generate an API Key
 
-This should be saved in the environment (`.env` file and secretly on Cloudflare)
-as `API_KEY`. You would use this to authenticate in any service that calls
-your endpoint.
+The key should be saved in the environment
+(`.env` file or secretly on Cloudflare) as `API_KEY`. You should use this to
+authenticate any service that calls your endpoint.
 
 ```sh
 openssl rand -hex 32
@@ -114,8 +108,9 @@ The `rkey` at the end is set by the `RECORD_NAME` env variable.
 -------
 
 
-I used the [at CLI tool](https://github.com/substrate-system/at) to lookup
-the DID document for my feed. You can paste in the handle and return the
+I used the [`at` CLI tool](https://github.com/substrate-system/at) to lookup
+the DID document for my feed. The feed generator is just another account on
+Bluesky. You can paste in the handle and the CLI tool will return the
 DID document. Or if you know the DID string, you can do a lookup here:
 [web.plc.directory](https://web.plc.directory/resolve).
 
@@ -149,10 +144,10 @@ Logic for feeds is in in `src/algos`.
 
 ## Unpublish
 
-This will unpublish a feed generator with record key (`rkey`) "photos".
+This will unpublish a feed generator with record key (`rkey`) "example".
 
 ```sh
-npx tsx scripts/unpublish-feed-gen.ts photos
+npx tsx scripts/unpublish-feed-gen.ts example
 ```
 
 
@@ -181,7 +176,8 @@ of post URIs.
 
 ### Full Skeleton Schema
 
-Note the full schema:
+> [!NOTE]  
+> The full schema:
 
 ```ts
 type SkeletonItem = {
@@ -268,6 +264,14 @@ How does all this work? [From the example repo](https://github.com/bluesky-socia
 
 -------
 
+## Test
+
+```sh
+npm test
+```
+
+-------
+
 ## Misc
 
 * Regenerate types: `npx wrangerl types`
@@ -275,8 +279,16 @@ How does all this work? [From the example repo](https://github.com/bluesky-socia
 
 -------
 
+## Note
+
+### Dependencies
+
+We depend on `vitest` at `3.x` because version 4 breaks the
+`@cloudflare/vitest-pool-workers` dependency.
+
 
 ## See Also
 
 * [`app.bsky.feed.getFeedSkeleton` lexicon](https://docs.bsky.app/docs/api/app-bsky-feed-get-feed-skeleton)
-
+* [github.com/bluesky-social/feed-generator](https://github.com/bluesky-social/feed-generator)
+* [Custom Feeds docs](https://docs.bsky.app/docs/starter-templates/custom-feeds)
