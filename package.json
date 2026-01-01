@@ -27,9 +27,9 @@
 		"multiformats": "^13.4.1"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.10.7",
+		"@cloudflare/vitest-pool-workers": "^0.11.1",
 		"@substrate-system/debug": "^0.9.32",
-		"@types/node": "^24.10.1",
+		"@types/node": "^25.0.3",
 		"@typescript-eslint/eslint-plugin": "^8.46.4",
 		"@typescript-eslint/parser": "^8.46.4",
 		"auto-changelog": "^2.5.0",
@@ -39,7 +39,7 @@
 		"markdown-toc": "^1.2.0",
 		"tsx": "^4.20.6",
 		"typescript": "^5.5.2",
-		"vitest": "~3.2.0",
+		"vitest": "~4.0.16",
 		"wrangler": "^4.47.0"
 	}
 }
